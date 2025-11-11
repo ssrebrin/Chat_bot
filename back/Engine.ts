@@ -4,7 +4,7 @@ const input = "input"
 const output = "output"
 
 export interface UI {
-  PrintMessage(message: string, answers: string[]): void;
+  PrintMessage(message: string, answers: string[]): Promise<void|string>;
   GetInput(): Promise<string>;
   Finish(): void;
 }

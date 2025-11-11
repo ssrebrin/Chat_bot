@@ -18,7 +18,7 @@ export class TelegramUI implements UI {
     this.ctx = ctx;
   }
 
-  async PrintMessage(message: string, answers: string[] = []): Promise<void> {
+  async PrintMessage(message: string, answers: string[] = []): Promise<void|string> {
     if (answers.length > 0) {
       const keyboard = {
         inline_keyboard: answers.map(a => [{ text: a, callback_data: a }])

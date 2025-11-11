@@ -13,9 +13,11 @@ class console_ui implements UI {
     output: process.stdout,
   });
 
-  PrintMessage(message: string, answers: string[]): void{
-    console.log(message)
-  }
+async PrintMessage(message: string, answers: string[]): Promise<string | void> {
+  console.log(message);
+  if (answers.length > 0) return "Unsupporting"; 
+}
+
   
   GetInput(): Promise<string>{
     
